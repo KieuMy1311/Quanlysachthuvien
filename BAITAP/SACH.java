@@ -1,87 +1,61 @@
+import java.util.Scanner;
 
-import java.time.Year;
+// Yêu cầu 2: Lớp trừu tượng Sach hiện thực IThanhtien
+public abstract class Sach implements IThanhtien {
+    protected String maSach;
+    protected String ngayNhap;
+    protected double donGia;
+    protected int soLuong;
+    protected String nhaXuatBan;
 
-public class SACH {
-    private String maSach;
-    private String tieuDe;
-    private String tacGia;
-    private int namXuatBan;
-    private int soLuong;
-
-    public String getMaSach() {
-        return maSach;
+    public Sach() {
     }
 
-    public void setMaSach(String maSach) {
+    public Sach(String maSach, String ngayNhap, double donGia, int soLuong, String nhaXuatBan) {
         this.maSach = maSach;
+        this.ngayNhap = ngayNhap;
+        this.donGia = donGia;
+        this.soLuong = soLuong;
+        this.nhaXuatBan = nhaXuatBan;
     }
 
-    public String getTieuDe() {
-        return tieuDe;
+    // Phương thức trừu tượng: mỗi loại sách tự mô tả loại của mình
+    public abstract String getLoaiSach();
+
+    // tinhThanhTien() không cài đặt ở đây -> để lớp con hiện thực
+
+    public void nhap(Scanner sc) {
+        System.out.print("Ma sach: ");
+        maSach = sc.nextLine();
+        nhapThongTinChung(sc);
     }
 
-    public void setTieuDe(String tieuDe) {
-        this.tieuDe = tieuDe;
+    // Dùng khi cập nhật (giữ nguyên mã sách)
+    public void nhapThongTinChung(Scanner sc) {
+        System.out.print("Ngay nhap (dd/mm/yyyy): ");
+        ngayNhap = sc.nextLine();
+        System.out.print("Don gia: ");
+        donGia = Double.parseDouble(sc.nextLine());
+        System.out.print("So luong: ");
+        soLuong = Integer.parseInt(sc.nextLine());
+        System.out.print("Nha xuat ban: ");
+        nhaXuatBan = sc.nextLine();
     }
 
-    public String getTacGia() {
-        return tacGia;
-    }
+    public String getMaSach() { return maSach; }
+    public void setMaSach(String maSach) { this.maSach = maSach; }
+    public String getNgayNhap() { return ngayNhap; }
+    public void setNgayNhap(String ngayNhap) { this.ngayNhap = ngayNhap; }
+    public double getDonGia() { return donGia; }
+    public void setDonGia(double donGia) { this.donGia = donGia; }
+    public int getSoLuong() { return soLuong; }
+    public void setSoLuong(int soLuong) { this.soLuong = soLuong; }
+    public String getNhaXuatBan() { return nhaXuatBan; }
+    public void setNhaXuatBan(String nhaXuatBan) { this.nhaXuatBan = nhaXuatBan; }
 
-    public void setTacGia(String tacGia) {
-        this.tacGia = tacGia;
-    }
-
-    public int getNamXuatBan() {
-        return namXuatBan;
-    }
-
-    public void setNamXuatBan(int namXuatBan) {
-        if (namXuatBan > 0 && namXuatBan <= Year.now().getValue()) {
-            this.namXuatBan = namXuatBan;
-        } else {
-            System.out.println("Nam xuat ban khong hop le!");
-        }
-    }
-
-    public int getSoLuong() {
-        return soLuong;
-    }
-
-    public void setSoLuong(int soLuong) {
-        if (soLuong >= 0) {
-            this.soLuong = soLuong;
-        } else {
-            System.out.println("So luong khong duoc am!");
-        }
-    }
-
-    public SACH() {
-
-    }
-
-    public SACH(String ms, String td, String tg, int nxb, int sl) {
-        maSach = ms;
-        tieuDe = td;
-        tacGia = tg;
-        setNamXuatBan(nxb);
-        setSoLuong(sl);
-    }
-
-    public SACH(SACH s) {
-        maSach = s.maSach;
-        tieuDe = s.tieuDe;
-        tacGia = s.tacGia;
-        namXuatBan = s.namXuatBan;
-        soLuong = s.soLuong;
-    }
-
-    public void hienThiThongTin() {
-        System.out.println("Ma sach: " + maSach);
-        System.out.println("Tieu de: " + tieuDe);
-        System.out.println("Tac gia: " + tacGia);
-        System.out.println("Nam xuat ban: " + namXuatBan);
-        System.out.println("So luong: " + soLuong);
-        System.out.println("--------------------------");
+    @Override
+    public String toString() {
+        return String.format("[%s] Ma: %s | Ngay nhap: %s | Don gia: %.0f | SL: %d | NXB: %s",
+                getLoaiSach(), maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
     }
 }
