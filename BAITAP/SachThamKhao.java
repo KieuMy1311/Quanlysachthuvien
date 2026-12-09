@@ -1,6 +1,5 @@
 import java.util.Scanner;
 
-// Yêu cầu 2: Sách tham khảo kế thừa Sach
 public class SachThamKhao extends Sach {
     private double thue;
 
@@ -20,7 +19,6 @@ public class SachThamKhao extends Sach {
         thue = Double.parseDouble(sc.nextLine());
     }
 
-    // SL * đơn giá + thuế
     @Override
     public double tinhThanhTien() {
         return soLuong * donGia + thue;

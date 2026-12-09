@@ -1,6 +1,5 @@
 import java.util.Scanner;
 
-// Yêu cầu 2: Lớp trừu tượng Sach hiện thực IThanhtien
 public abstract class Sach implements IThanhtien {
     protected String maSach;
     protected String ngayNhap;
@@ -19,10 +18,8 @@ public abstract class Sach implements IThanhtien {
         this.nhaXuatBan = nhaXuatBan;
     }
 
-    // Phương thức trừu tượng: mỗi loại sách tự mô tả loại của mình
     public abstract String getLoaiSach();
 
-    // tinhThanhTien() không cài đặt ở đây -> để lớp con hiện thực
 
     public void nhap(Scanner sc) {
         System.out.print("Ma sach: ");
@@ -30,7 +27,6 @@ public abstract class Sach implements IThanhtien {
         nhapThongTinChung(sc);
     }
 
-    // Dùng khi cập nhật (giữ nguyên mã sách)
     public void nhapThongTinChung(Scanner sc) {
         System.out.print("Ngay nhap (dd/mm/yyyy): ");
         ngayNhap = sc.nextLine();

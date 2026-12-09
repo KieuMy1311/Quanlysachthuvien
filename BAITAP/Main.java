@@ -5,10 +5,9 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         DSSach ds = new DSSach();
 
-        // Dữ liệu mẫu
-        ds.them(new SachGiaoKhoa("GK01", "01/09/2026", 20000, 10, "Giao Duc", true));
-        ds.them(new SachGiaoKhoa("GK02", "05/09/2026", 15000, 8, "Giao Duc", false));
-        ds.them(new SachThamKhao("TK01", "10/09/2026", 50000, 5, "Tre", 10000));
+        ds.themSach(new SachGiaoKhoa("GK01", "01/09/2026", 20000, 10, "Giao Duc", true)); // phien ban 1
+        ds.themSach("GK02", "05/09/2026", 15000, 8, "Giao Duc", false);                  // phien ban 3
+        ds.themSach("TK01", "10/09/2026", 50000, 5, "Tre", 10000.0);                     // phien ban 2
 
         int chon;
         do {
@@ -19,6 +18,7 @@ public class Main {
             System.out.println("4. Cap nhat sach");
             System.out.println("5. Hien thi danh sach");
             System.out.println("6. Thong ke theo loai sach");
+            System.out.println("7. In danh sach & tong tien");
             System.out.println("0. Thoat");
             System.out.print("Chon: ");
             try {
@@ -32,7 +32,7 @@ public class Main {
                 case 2: {
                     Sach s = (chon == 1) ? new SachGiaoKhoa() : new SachThamKhao();
                     s.nhap(sc);
-                    System.out.println(ds.them(s) ? "Them thanh cong!" : "Ma sach da ton tai!");
+                    System.out.println(ds.themSach(s) ? "Them thanh cong!" : "Ma sach da ton tai!");
                     break;
                 }
                 case 3: {
@@ -50,6 +50,10 @@ public class Main {
                     break;
                 case 6:
                     ds.thongKe();
+                    break;
+                case 7:
+                    ds.hienThi();
+                    System.out.printf("Tong tien: %.0f%n", ds.tinhTongTien());
                     break;
                 case 0:
                     System.out.println("Tam biet!");

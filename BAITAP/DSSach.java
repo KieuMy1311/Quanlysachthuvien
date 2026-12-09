@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-// Yêu cầu 3: Quản lý danh sách sách
 public class DSSach {
     private ArrayList<Sach> ds = new ArrayList<>();
 
@@ -14,16 +13,24 @@ public class DSSach {
         return null;
     }
 
-    // Thêm mới (không cho trùng mã)
-    public boolean them(Sach s) {
-        if (timTheoMa(s.getMaSach()) != null) {
+    public boolean themSach(Sach s) {
+        if (s == null || timTheoMa(s.getMaSach()) != null) {
             return false;
         }
         ds.add(s);
         return true;
     }
 
-    // Xoá theo mã
+    public boolean themSach(String maSach, String ngayNhap, double donGia,
+                            int soLuong, String nhaXuatBan, double thue) {
+        return themSach(new SachThamKhao(maSach, ngayNhap, donGia, soLuong, nhaXuatBan, thue));
+    }
+
+    public boolean themSach(String maSach, String ngayNhap, double donGia,
+                            int soLuong, String nhaXuatBan, boolean tinhTrangMoiCu) {
+        return themSach(new SachGiaoKhoa(maSach, ngayNhap, donGia, soLuong, nhaXuatBan, tinhTrangMoiCu));
+    }
+
     public boolean xoa(String ma) {
         Sach s = timTheoMa(ma);
         if (s == null) {
@@ -33,7 +40,6 @@ public class DSSach {
         return true;
     }
 
-    // Cập nhật theo mã (nhập lại thông tin, giữ nguyên mã)
     public boolean capNhat(String ma, Scanner sc) {
         Sach s = timTheoMa(ma);
         if (s == null) {
@@ -53,8 +59,13 @@ public class DSSach {
             System.out.println(s);
         }
     }
-
-    // Thống kê theo loại sách
+    public double tinhTongTien() {
+    double tong = 0;
+    for (Sach s : ds) {
+        tong += s.tinhThanhTien();
+    }
+    return tong;
+    }
     public void thongKe() {
         int slGK = 0, slTK = 0;
         double tienGK = 0, tienTK = 0, tongDonGiaTK = 0;
